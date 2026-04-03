@@ -1,0 +1,434 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* Animation Variables */
+  --transition-fast: 150ms;
+  --transition-normal: 250ms;
+  --transition-slow: 400ms;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.12);
+  --shadow-glow: 0 0 20px rgba(30, 64, 175, 0.15);
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue',
+    Arial, 'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+    'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: #F8FAFC;
+  color: #0F172A;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+/* ==================== Animations ==================== */
+
+/* Page Fade In */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Slide Up for Cards */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Scale In */
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Slide from Left */
+@keyframes slideFromLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Shimmer for Skeleton */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* Pulse */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+
+/* Float */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+/* Chart Line Draw */
+@keyframes lineDraw {
+  from {
+    stroke-dashoffset: 1000;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ==================== Page Transition ==================== */
+
+.page-transition {
+  animation: fadeIn 0.3s var(--ease-in-out) forwards;
+}
+
+.page-transition-out {
+  animation: fadeIn 0.15s var(--ease-in-out) reverse forwards;
+}
+
+/* ==================== Stagger Animation Classes ==================== */
+
+.stagger-item {
+  opacity: 0;
+  animation: slideUp 0.5s var(--ease-out-expo) forwards;
+}
+
+.stagger-item-1 { animation-delay: 0ms; }
+.stagger-item-2 { animation-delay: 50ms; }
+.stagger-item-3 { animation-delay: 100ms; }
+.stagger-item-4 { animation-delay: 150ms; }
+.stagger-item-5 { animation-delay: 200ms; }
+.stagger-item-6 { animation-delay: 250ms; }
+.stagger-item-7 { animation-delay: 300ms; }
+.stagger-item-8 { animation-delay: 350ms; }
+
+/* ==================== Card Animations ==================== */
+
+.card-animated {
+  opacity: 0;
+  animation: slideUp 0.5s var(--ease-out-expo) forwards;
+}
+
+.card-hover {
+  transition: transform var(--transition-normal) var(--ease-out-expo),
+              box-shadow var(--transition-normal) var(--ease-in-out);
+}
+
+.card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+/* KPI Card Hover */
+.kpi-card {
+  transition: transform var(--transition-normal) var(--ease-out-expo),
+              box-shadow var(--transition-normal) var(--ease-in-out),
+              border-color var(--transition-fast) var(--ease-in-out);
+}
+
+.kpi-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg), var(--shadow-glow);
+  border-color: rgba(30, 64, 175, 0.2);
+}
+
+.kpi-card:hover .kpi-icon {
+  transform: scale(1.1);
+}
+
+.kpi-icon {
+  transition: transform var(--transition-normal) var(--ease-spring);
+}
+
+/* ==================== Skeleton Loading ==================== */
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    #f1f5f9 25%,
+    #e2e8f0 50%,
+    #f1f5f9 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite linear;
+  border-radius: 6px;
+}
+
+.skeleton-text {
+  height: 16px;
+  margin-bottom: 8px;
+}
+
+.skeleton-title {
+  height: 24px;
+  width: 60%;
+  margin-bottom: 12px;
+}
+
+.skeleton-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+}
+
+.skeleton-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  border: 1px solid #E2E8F0;
+}
+
+.skeleton-chart {
+  border-radius: 8px;
+}
+
+/* ==================== Table Row Animation ==================== */
+
+.table-row-animated {
+  animation: fadeIn 0.3s var(--ease-out-expo) forwards;
+}
+
+.table-row-animated:nth-child(1) { animation-delay: 0ms; }
+.table-row-animated:nth-child(2) { animation-delay: 20ms; }
+.table-row-animated:nth-child(3) { animation-delay: 40ms; }
+.table-row-animated:nth-child(4) { animation-delay: 60ms; }
+.table-row-animated:nth-child(5) { animation-delay: 80ms; }
+.table-row-animated:nth-child(6) { animation-delay: 100ms; }
+.table-row-animated:nth-child(7) { animation-delay: 120ms; }
+.table-row-animated:nth-child(8) { animation-delay: 140ms; }
+.table-row-animated:nth-child(9) { animation-delay: 160ms; }
+.table-row-animated:nth-child(10) { animation-delay: 180ms; }
+
+/* ==================== Ant Design Overrides ==================== */
+
+/* Sidebar menu */
+.ant-layout-sider-dark .ant-menu-dark {
+  background: transparent !important;
+}
+
+.ant-layout-sider-dark .ant-menu-dark .ant-menu-item {
+  border-radius: 8px;
+  margin: 4px 12px;
+  height: 44px;
+  line-height: 44px;
+  transition: all var(--transition-normal) var(--ease-in-out);
+}
+
+.ant-layout-sider-dark .ant-menu-dark .ant-menu-item-selected {
+  background: linear-gradient(135deg, rgba(30, 64, 175, 0.3), rgba(30, 64, 175, 0.2)) !important;
+  box-shadow: inset 3px 0 0 #3B82F6;
+}
+
+.ant-layout-sider-dark .ant-menu-dark .ant-menu-item:hover:not(.ant-menu-item-selected) {
+  background: rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Card */
+.ant-card {
+  border-radius: 12px !important;
+  border: 1px solid #E2E8F0 !important;
+  box-shadow: var(--shadow-sm) !important;
+  transition: box-shadow var(--transition-normal) var(--ease-in-out),
+              transform var(--transition-normal) var(--ease-out-expo) !important;
+}
+
+.ant-card:hover {
+  box-shadow: var(--shadow-md) !important;
+}
+
+.ant-card-head {
+  border-bottom: 1px solid #F1F5F9 !important;
+  padding: 16px 20px !important;
+}
+
+.ant-card-head-title {
+  font-weight: 600 !important;
+  color: #0F172A !important;
+  font-size: 15px !important;
+}
+
+.ant-card-body {
+  padding: 20px !important;
+}
+
+/* Table */
+.ant-table-tbody > tr > td {
+  transition: background var(--transition-fast) var(--ease-in-out);
+}
+
+.ant-table-tbody > tr:hover > td {
+  background: #F8FAFC !important;
+}
+
+.ant-table-thead > tr > th {
+  font-weight: 600 !important;
+  color: #475569 !important;
+}
+
+/* Tag */
+.ant-tag {
+  border-radius: 6px;
+  font-weight: 500;
+  transition: all var(--transition-fast) var(--ease-in-out);
+}
+
+/* Button */
+.ant-btn {
+  transition: all var(--transition-normal) var(--ease-out-expo) !important;
+  border-radius: 8px !important;
+}
+
+.ant-btn-primary:not(:disabled):hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(30, 64, 175, 0.3);
+}
+
+.ant-btn-default:not(:disabled):hover {
+  border-color: #1E40AF;
+  color: #1E40AF;
+}
+
+/* Input */
+.ant-input,
+.ant-input-affix-wrapper,
+.ant-select-selector,
+.ant-picker {
+  transition: all var(--transition-fast) var(--ease-in-out) !important;
+  border-radius: 8px !important;
+}
+
+.ant-input:focus,
+.ant-input-affix-wrapper:focus,
+.ant-input-affix-wrapper-focused,
+.ant-select-focused .ant-select-selector {
+  border-color: #1E40AF !important;
+  box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.1) !important;
+}
+
+/* Drawer */
+.ant-drawer-header {
+  border-bottom: 1px solid #E2E8F0 !important;
+}
+
+.ant-drawer-content-wrapper {
+  transition: transform 0.35s var(--ease-out-expo) !important;
+}
+
+/* Modal */
+.ant-modal-content {
+  border-radius: 16px !important;
+  overflow: hidden;
+  animation: scaleIn 0.3s var(--ease-out-expo) forwards;
+}
+
+/* Dropdown */
+.ant-dropdown-menu {
+  animation: scaleIn 0.2s var(--ease-out-expo) forwards;
+  border-radius: 10px !important;
+  box-shadow: var(--shadow-lg) !important;
+  padding: 6px !important;
+}
+
+.ant-dropdown-menu-item {
+  border-radius: 6px !important;
+  transition: background var(--transition-fast) var(--ease-in-out) !important;
+}
+
+/* Badge */
+.ant-badge-status-dot {
+  animation: pulse 2s infinite;
+}
+
+/* ==================== Chart Container Animation ==================== */
+
+.chart-container {
+  animation: fadeIn 0.6s var(--ease-out-expo) forwards;
+}
+
+.chart-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+}
+
+/* ==================== Filter Bar Animation ==================== */
+
+.filter-bar {
+  animation: slideFromLeft 0.4s var(--ease-out-expo) forwards;
+}
+
+/* ==================== Responsive Adjustments ==================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
